@@ -15,6 +15,7 @@ langchain-huggingface
 
 pypdf
 rank-bm25
+pymupdf
 
 python-dotenv
 

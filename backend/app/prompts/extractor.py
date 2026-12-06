@@ -11,32 +11,32 @@ class MetadataExtractor:
 
     def extract(self, text):
 
+        text = text[:6000]
         prompt = f"""
-You are a metadata extraction system.
+        You are a metadata extraction system.
 
-Extract metadata from the text.
+        Extract metadata from the text.
 
-Return ONLY valid JSON.
+        Return ONLY valid JSON.
 
-Do not return explanation.
-Do not return a list.
+        Do not return explanation.
+        Do not return a list.
 
-Format:
+        Format:
 
-{{
-    "course_name": "",
-    "document_type": "",
-    "level": "",
-    "topic": ""
-}}
+        {{
+            "course_name": "",
+            "document_type": "",
+            "level": "",
+            "topic": ""
+        }}
 
-If something is missing return null.
+        If something is missing return null.
 
-TEXT:
+        TEXT:
 
-{text}
-"""
-
+        {text}
+        """
 
         response = self.llm.invoke(prompt)
 
@@ -44,7 +44,6 @@ TEXT:
         metadata = json.loads(
             response.content
         )
-
 
         return DocumentMetadata(
             **metadata
