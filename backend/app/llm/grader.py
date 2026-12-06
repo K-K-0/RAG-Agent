@@ -12,6 +12,7 @@ class DocumentGrader:
     def __init__(self):
         self.llm = self.llm = load_llm()
 
+        
         self.prompt = ChatPromptTemplate.from_template(
             """
             You are a document relevance grader.
