@@ -37,7 +37,7 @@ def ingest(pdf_path):
     vector_store = VectorStore()
     vector_store.add_document(chunks)
 
-    BM25Indexer.build(chunks)
+    
 
     print(f"\nFile: {pdf_path}")
     print(f"Pages Loaded: {len(documents)}")
@@ -67,6 +67,7 @@ def ingest_all(data_path):
 
         all_chunks.extend(chunks)
 
+    BM25Indexer.build(all_chunks)
 
     print("\nTotal Chunks:", len(all_chunks))
 

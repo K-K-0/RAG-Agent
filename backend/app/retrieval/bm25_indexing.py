@@ -1,6 +1,5 @@
 import pickle
-
-from langchain_community.retrievers import BM25Retriever
+from rank_bm25 import BM25Okapi
 
 
 class BM25Indexer:
@@ -11,16 +10,29 @@ class BM25Indexer:
     @classmethod
     def build(cls, documents):
 
-        retriever = BM25Retriever.from_documents(
-            documents
-        )
+        texts = [
+            doc.page_content.lower()
+            for doc in documents
+        ]
 
-        retriever.k = 5
+
+        tokenized_docs = [
+            text.split()
+            for text in texts
+        ]
+
+
+        bm25 = BM25Okapi(
+            tokenized_docs
+        )
 
 
         with open(cls.INDEX_PATH, "wb") as f:
 
             pickle.dump(
-                retriever,
+                {
+                    "bm25": bm25,
+                    "documents": documents
+                },
                 f
             )
