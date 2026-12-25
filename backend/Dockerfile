@@ -33,6 +33,7 @@ RUN python -c "from sentence_transformers import CrossEncoder; CrossEncoder('cro
 # Copy project files
 COPY . .
 
+
 # Cloud Run port
 EXPOSE 8080
 

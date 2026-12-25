@@ -1,11 +1,11 @@
 import pickle
+from pathlib import Path
 from langchain_core.documents import Document
 
 
 class BM25Search:
-
-
-    INDEX_PATH = "storage/bm25.pkl"
+    BASE_DIR = Path(__file__).resolve().parents[1]
+    INDEX_PATH = BASE_DIR / "storage" / "bm25.pkl"
 
     @classmethod
     def load(cls):

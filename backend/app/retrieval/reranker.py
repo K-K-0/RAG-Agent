@@ -1,4 +1,5 @@
 from sentence_transformers import CrossEncoder
+from langsmith import traceable
 
 
 class Reranker:
@@ -7,7 +8,7 @@ class Reranker:
         self.model = CrossEncoder(
             "cross-encoder/ms-marco-MiniLM-L-6-v2"
         )
-
+    @traceable(name="Cross Encoder Reranker")
     def rerank(self, query, documents, top_k=5):
         pairs = []
 

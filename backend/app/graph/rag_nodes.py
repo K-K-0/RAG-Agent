@@ -9,6 +9,7 @@ sys.path.append(
         )
     )
 )
+from langsmith import traceable
 
 
 from retrieval.hybrid import HybridRetriever
@@ -98,7 +99,9 @@ def grade_node(state):
     }
 
 
-
+@traceable(
+    name="Query Rewrite"
+)
 def rewrite_node(state):
 
     rewriter = get_rewriter()
@@ -113,7 +116,7 @@ def rewrite_node(state):
     }
 
 
-
+@traceable(name="Answer Generation")
 def generate_node(state):
 
     llm = get_llm()
