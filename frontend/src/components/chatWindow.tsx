@@ -7,7 +7,6 @@ import {
 
 import {
     FaRobot,
-    FaFilePdf,
     FaTrash,
     FaBolt
 } from "react-icons/fa";
