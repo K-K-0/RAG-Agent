@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export default axios.create({
-    baseURL:"http://3.108.65.201:8080",
+    baseURL:"https://continental-available-moss-hiking.trycloudflare.com",
     headers:{
         "Content-Type":"application/json"
     }
