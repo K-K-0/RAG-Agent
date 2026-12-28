@@ -62,21 +62,7 @@ Open http://localhost:5173. The API client is configured in `src/api/axios.ts`; 
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Q[Question] --> V[ChromaDB search]
-    Q --> B[BM25 search]
-    V --> M[Merge and deduplicate]
-    B --> M
-    M --> R[Cross-encoder rerank: top 3]
-    R --> G{Any relevant chunk?}
-    G -- Yes --> A[Generate answer]
-    G -- No, under 2 rewrites --> W[Rewrite query]
-    W --> V
-    W --> B
-    G -- No, 2 rewrites done --> A
-    A --> O[Answer and source chunks]
-```
+![alt text](image.png)
 
 ### Retrieval settings
 
