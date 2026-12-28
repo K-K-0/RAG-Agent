@@ -1,26 +1,23 @@
 import sys
 import os
-
-sys.path.append(
-    os.path.dirname(__file__)
-)
-
-
+sys.path.append(os.path.dirname(__file__))
 from dotenv import load_dotenv
-
 load_dotenv()
-
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
-
 from graph.rag_graph import rag_graph
-
+from graph.rag_nodes import warmup
 import uvicorn
 
-app = FastAPI()
 
+@asynccontextmanager
+async def lifespan(app):
+    warmup()
+    yield
 
+app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -37,21 +34,13 @@ app.add_middleware(
 class QueryRequest(BaseModel):
     question: str
 
-
-
 class QueryResponse(BaseModel):
     question: str
     answer: str
     retrieved_chunks: list
 
-
-
-@app.post(
-    "/chat",
-    response_model=QueryResponse
-)
+@app.post("/chat",response_model=QueryResponse)
 def chat(request: QueryRequest):
-
 
     config = {
 
@@ -75,15 +64,10 @@ def chat(request: QueryRequest):
             "answer": "",
             "rewrite_count": 0
         },
-
         config=config
-
     )
 
-
-
     chunks = []
-
 
     for doc in result["documents"]:
 
@@ -94,7 +78,6 @@ def chat(request: QueryRequest):
             }
         )
 
-
     return QueryResponse(
 
         question=request.question,
@@ -104,20 +87,8 @@ def chat(request: QueryRequest):
         retrieved_chunks=chunks
     )
 
-
-
 if __name__ == "__main__":
 
-    port = int(
-        os.environ.get(
-            "PORT",
-            8080
-        )
-    )
+    port = int(os.environ.get("PORT",8080))
 
-
-    uvicorn.run(
-        "main:app",
-        host="0.0.0.0",
-        port=port
-    )
+    uvicorn.run("main:app",host="0.0.0.0",port=port)

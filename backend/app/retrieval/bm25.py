@@ -1,6 +1,6 @@
 import pickle
 from pathlib import Path
-from langchain_core.documents import Document
+from langsmith import traceable
 
 
 class BM25Search:
@@ -25,27 +25,18 @@ class BM25Search:
         self.documents = documents
         self.k = 3
 
-
+    @traceable(name="BM25 Retriever")
     def invoke(self, query):
 
         tokens = query.lower().split()
-
-
         scores = self.bm25.get_scores(tokens)
 
-
-        ranked = sorted(
-            zip(scores,self.documents),
-            key=lambda x:x[0],
-            reverse=True
-        )
-
+        ranked = sorted(zip(scores,self.documents),key=lambda x:x[0],reverse=True)
 
         docs=[]
 
         for score,doc in ranked[:self.k]:
 
             docs.append(doc)
-
 
         return docs

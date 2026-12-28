@@ -158,3 +158,10 @@ def decide_next(state):
 
 
     return "rewrite"
+
+def warmup():
+    
+    get_retriever().retrieve("warmup")
+    get_grader()
+    get_rewriter()
+    get_llm()
