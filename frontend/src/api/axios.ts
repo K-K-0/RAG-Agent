@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export default axios.create({
-    baseURL:"https://productions-occasions-propecia-freebsd.trycloudflare.com",
+    baseURL:"https://roy-syndicate-sonic-reads.trycloudflare.com",
     headers:{
         "Content-Type":"application/json"
     }
