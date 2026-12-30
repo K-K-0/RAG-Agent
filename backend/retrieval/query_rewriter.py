@@ -29,10 +29,6 @@ class QueryRewritter:
 
     def rewrite(self, question):
 
-        response = self.chain.invoke(
-            {
-                "question": question
-            }
-        )
+        response = self.chain.invoke({"question": question})
 
         return response.content

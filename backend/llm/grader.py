@@ -5,7 +5,6 @@ class DocumentGrader:
 
     def __init__(self):
         self.llm = self.llm = load_llm()
-
         
         self.prompt = ChatPromptTemplate.from_template(
             """
@@ -31,11 +30,6 @@ class DocumentGrader:
 
     def grade(self, question, document):
 
-        response = self.chain.invoke(
-            {
-                "question": question,
-                "document": document
-            }
-        )
+        response = self.chain.invoke({ "question": question, "document": document })
 
         return response.content.lower()

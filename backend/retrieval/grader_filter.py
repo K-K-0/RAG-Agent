@@ -13,16 +13,9 @@ class GradedRetrival:
             return []
 
         with ContextThreadPoolExecutor(max_workers=len(documents)) as pool:
-            results = list(pool.map(
-                lambda doc: self.grader.grade(question, doc.page_content),
-                documents,
-            ))
+            results = list(pool.map(lambda doc: self.grader.grade(question, doc.page_content), documents))
 
-        return [
-            doc
-            for doc, result in zip(documents, results)
-            if "yes" in result.lower()
-        ]
+        return [doc for doc, result in zip(documents, results) if "yes" in result.lower()]
 
 
 # from llm.grader import  DocumentGrader
