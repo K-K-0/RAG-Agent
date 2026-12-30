@@ -1,6 +1,4 @@
-import sys
 import os
-sys.path.append(os.path.dirname(__file__))
 from dotenv import load_dotenv
 load_dotenv()
 from contextlib import asynccontextmanager

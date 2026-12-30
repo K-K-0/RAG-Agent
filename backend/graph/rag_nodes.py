@@ -1,28 +1,13 @@
-import os
-import sys
-
-sys.path.append(
-    os.path.abspath(
-        os.path.join(
-            os.path.dirname(__file__),
-            ".."
-        )
-    )
-)
 from langsmith import traceable
-
-
 from retrieval.hybrid import HybridRetriever
 from retrieval.grader_filter import GradedRetrival
 from retrieval.query_rewriter import QueryRewritter
 from llm.client import load_llm
 
-
 retriever = None
 grader = None
 rewriter = None
 llm = None
-
 
 
 def get_retriever():

@@ -7,10 +7,10 @@ class DocumentSplitter:
             chunk_size=chunk_size,
             chunk_overlap=chunk_overlap,
             separators=[
-                "\n\n\n",   # major sections
-                "\n\n",     # paragraphs
-                "\n",       # lines
-                ". ",       # sentences
+                "\n\n\n",   
+                "\n\n",     
+                "\n",       
+                ". ",
                 " ",
                 ""
             ]

@@ -1,13 +1,10 @@
 import json
-
 from prompts.metadata import DocumentMetadata
-
 
 class MetadataExtractor:
 
     def __init__(self, llm):
         self.llm = llm
-
 
     def extract(self, text):
 
@@ -39,12 +36,6 @@ class MetadataExtractor:
         """
 
         response = self.llm.invoke(prompt)
+        metadata = json.loads(response.content)
 
-
-        metadata = json.loads(
-            response.content
-        )
-
-        return DocumentMetadata(
-            **metadata
-        ).model_dump()
+        return DocumentMetadata(**metadata).model_dump()

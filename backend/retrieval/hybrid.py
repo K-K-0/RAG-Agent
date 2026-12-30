@@ -4,8 +4,6 @@ from retrieval.reranker import Reranker
 
 from langsmith import traceable
 
-
-
 class HybridRetriever:
 
     def __init__(self):
