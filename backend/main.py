@@ -9,7 +9,6 @@ from graph.rag_graph import rag_graph
 from graph.rag_nodes import warmup
 import uvicorn
 
-
 @asynccontextmanager
 async def lifespan(app):
     warmup()
@@ -19,15 +18,11 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173"
-    ],
+    allow_origins=[ "http://localhost:5173" ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
 
 class QueryRequest(BaseModel):
     question: str
@@ -52,10 +47,7 @@ def chat(request: QueryRequest):
         }
     }
 
-
-
     result = rag_graph.invoke(
-
         {
             "question": request.question,
             "documents": [],

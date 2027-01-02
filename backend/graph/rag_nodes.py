@@ -20,7 +20,6 @@ def get_retriever():
     return retriever
 
 
-
 def get_grader():
 
     global grader
@@ -57,17 +56,9 @@ def get_llm():
 def retrieve_node(state):
 
     retriever = get_retriever()
+    docs = retriever.retrieve( state["question"] )
 
-    docs = retriever.retrieve(
-        state["question"]
-    )
-    print(docs)
-
-    return {
-        "documents": docs
-    }
-
-
+    return { "documents": docs }
 
 
 def grade_node(state):
@@ -79,38 +70,26 @@ def grade_node(state):
         state["documents"]
     )
 
-    return {
-        "documents": filtered_documents
-    }
+    return { "documents": filtered_documents }
 
 
-@traceable(
-    name="Query Rewrite"
-)
+@traceable(name="Query Rewrite")
 def rewrite_node(state):
 
     rewriter = get_rewriter()
-
-    new_question = rewriter.rewrite(
-        state["question"]
-    )
+    new_question = rewriter.rewrite(state["question"])
 
     return {
         "question": new_question,
         "rewrite_count": state["rewrite_count"] + 1
     }
 
-
 @traceable(name="Answer Generation")
 def generate_node(state):
 
     llm = get_llm()
 
-    context = "\n\n".join(
-        doc.page_content
-        for doc in state["documents"]
-    )
-
+    context = "\n\n".join( doc.page_content for doc in state["documents"] )
 
     prompt = f"""
     Answer using only this context.
@@ -122,14 +101,9 @@ def generate_node(state):
     {state["question"]}
     """
 
-
     response = llm.invoke(prompt)
 
-
-    return {
-        "answer": response.content
-    }
-
+    return { "answer": response.content }
 
 
 def decide_next(state):
@@ -137,10 +111,8 @@ def decide_next(state):
     if len(state["documents"]) > 0:
         return "generate"
 
-
     if state["rewrite_count"] >= 2:
         return "generate"
-
 
     return "rewrite"
 

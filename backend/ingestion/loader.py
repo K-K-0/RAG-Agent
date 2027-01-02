@@ -11,13 +11,7 @@ class PDFLoader:
 
         for doc in documents:
 
-            doc.metadata.update(
-                {
-                    "source": self.path,
-                    "document_type": "pdf"
-                }
-            )
-
-
+            doc.metadata.update({"source": self.path, "document_type": "pdf"})
+            
         return documents
     

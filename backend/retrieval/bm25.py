@@ -14,10 +14,7 @@ class BM25Search:
 
             data = pickle.load(f)
 
-        return cls(
-            bm25=data["bm25"],
-            documents=data["documents"]
-        )
+        return cls(bm25=data["bm25"],documents=data["documents"])
 
     def __init__(self, bm25, documents):
 

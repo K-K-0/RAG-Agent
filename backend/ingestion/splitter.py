@@ -6,14 +6,7 @@ class DocumentSplitter:
         self.splitter = RecursiveCharacterTextSplitter(
             chunk_size=chunk_size,
             chunk_overlap=chunk_overlap,
-            separators=[
-                "\n\n\n",   
-                "\n\n",     
-                "\n",       
-                ". ",
-                " ",
-                ""
-            ]
+            separators=["\n\n\n", "\n\n", "\n", ". "," ", ""]
         )
 
     def split(self, documents):

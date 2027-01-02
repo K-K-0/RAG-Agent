@@ -10,11 +10,9 @@ graph.add_node("rewrite", rewrite_node)
 graph.add_node("generate", generate_node)
 
 graph.set_entry_point("retrieve")
+
 graph.add_edge("retrieve", "grade")
-graph.add_conditional_edges("grade", decide_next, {
-    "generate": "generate",
-    "rewrite": "rewrite"
-})
+graph.add_conditional_edges("grade", decide_next, { "generate": "generate", "rewrite": "rewrite" })
 graph.add_edge("rewrite", "retrieve")
 graph.add_edge("generate", END)
 
